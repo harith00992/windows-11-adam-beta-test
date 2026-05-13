@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>File Explorer</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#1e1e1e;
+    color:white;
+}
+
+/* Top Bar */
+
+.topbar{
+
+    height:50px;
+
+    background:#2a2a2a;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 15px;
+}
+
+/* Main Layout */
+
+.container{
+    display:flex;
+    height:calc(100vh - 50px);
+}
+
+/* Sidebar */
+
+.sidebar{
+
+    width:220px;
+
+    background:#252525;
+
+    padding:10px;
+}
+
+.sidebar-item{
+
+    padding:10px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+.sidebar-item:hover{
+    background:#3a3a3a;
+}
+
+/* Files Area */
+
+.files{
+
+    flex:1;
+
+    padding:20px;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.file{
+
+    width:100px;
+
+    text-align:center;
+
+    cursor:pointer;
+}
+
+.file-icon{
+    font-size:50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    File Explorer
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <div class="sidebar-item">
+            📁 Desktop
+        </div>
+
+        <div class="sidebar-item">
+            📁 Documents
+        </div>
+
+        <div class="sidebar-item">
+            📁 Downloads
+        </div>
+
+        <div class="sidebar-item">
+            📁 Pictures
+        </div>
+
+    </div>
+
+    <div class="files">
+
+        <div class="file">
+            <div class="file-icon">📁</div>
+            Documents
+        </div>
+
+        <div class="file">
+            <div class="file-icon">📁</div>
+            Pictures
+        </div>
+
+        <div class="file">
+            <div class="file-icon">📄</div>
+            Notes.txt
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

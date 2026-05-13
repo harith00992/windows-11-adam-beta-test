@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Windows 11 Web OS</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Segoe UI;
+
+    background:url('wallpaper.jpg');
+    background-size:cover;
+    background-position:center;
+}
+
+/* Desktop */
+
+.desktop{
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:20px;
+
+    gap:20px;
+}
+
+.desktop-icon{
+
+    width:80px;
+
+    text-align:center;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.desktop-icon img{
+    width:50px;
+}
+
+.desktop-icon div{
+    margin-top:8px;
+}
+
+/* Taskbar */
+
+.taskbar{
+
+    position:fixed;
+    bottom:0;
+
+    width:100%;
+    height:55px;
+
+    background:rgba(20,20,20,0.6);
+
+    backdrop-filter:blur(20px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
+}
+
+/* Start Button */
+
+.start-btn{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:20px;
+
+    color:white;
+
+    background:rgba(255,255,255,0.1);
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.start-btn:hover{
+
+    background:rgba(255,255,255,0.2);
+}
+
+/* Start Menu */
+
+.start-menu{
+
+    position:fixed;
+
+    bottom:70px;
+    left:50%;
+
+    transform:
+    translateX(-50%) scale(0.8);
+
+    width:500px;
+    height:350px;
+
+    background:rgba(28,28,28,0.72);
+
+    backdrop-filter:blur(30px);
+
+    border-radius:24px;
+
+    padding:25px;
+
+    color:white;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.35);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:0.25s;
+
+    z-index:1000;
+}
+
+/* Show Animation */
+
+.start-menu.active{
+
+    opacity:1;
+
+    transform:
+    translateX(-50%) scale(1);
+
+    pointer-events:auto;
+}
+
+.start-menu h2{
+
+    margin-top:0;
+
+    margin-bottom:25px;
+
+    font-size:28px;
+}
+
+/* Grid */
+
+.app-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+}
+
+/* App */
+
+.app-item{
+
+    height:120px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    border-radius:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.app-item:hover{
+
+    background:
+    rgba(255,255,255,0.12);
+
+    transform:scale(1.05);
+}
+
+.app-item img{
+
+    width:48px;
+    height:48px;
+
+    margin-bottom:10px;
+}
+
+.app-item span{
+
+    font-size:18px;
+}
+
+/* Window */
+
+.window{
+
+    position:absolute;
+
+    width:800px;
+    height:500px;
+
+    top:80px;
+    left:200px;
+
+    background:rgba(30,30,30,0.85);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    display:none;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+
+    z-index:100;
+}
+
+.window-header{
+
+    height:45px;
+
+    background:rgba(255,255,255,0.05);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 15px;
+
+    color:white;
+}
+
+.window-header button{
+
+    border:none;
+
+    background:red;
+
+    color:white;
+
+    width:30px;
+    height:30px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+/* Window Content */
+
+.window-content{
+
+    width:100%;
+    height:calc(100% - 45px);
+
+    background:#1f1f1f;
+
+    color:white;
+
+    overflow:auto;
+}
+
+/* Explorer */
+
+.explorer-layout{
+
+    display:flex;
+
+    height:100%;
+}
+
+.sidebar{
+
+    width:200px;
+
+    background:#252525;
+
+    padding:10px;
+}
+
+.sidebar-item{
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:10px;
+
+    cursor:pointer;
+}
+
+.sidebar-item:hover{
+
+    background:#3a3a3a;
+}
+
+.files{
+
+    flex:1;
+
+    padding:20px;
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+.file{
+
+    width:100px;
+
+    text-align:center;
+
+    cursor:pointer;
+}
+
+.file-icon{
+
+    font-size:50px;
+}
+
+/* Browser */
+
+.browser-bar{
+
+    height:60px;
+
+    background:#303134;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:0 10px;
+}
+
+.browser-bar button{
+
+    height:35px;
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:0 15px;
+
+    cursor:pointer;
+}
+
+.browser-bar input{
+
+    flex:1;
+
+    height:35px;
+
+    border:none;
+
+    border-radius:20px;
+
+    padding:0 15px;
+
+    background:#3c4043;
+
+    color:white;
+}
+
+.browser-page{
+
+    width:100%;
+    height:calc(100% - 60px);
+
+    background:white;
+}
+
+.browser-page iframe{
+
+    width:100%;
+    height:100%;
+
+    border:none;
+}
+
+/* Settings */
+
+.settings-layout{
+
+    display:flex;
+
+    height:100%;
+}
+
+.settings-sidebar{
+
+    width:220px;
+
+    background:#252525;
+
+    padding:15px;
+}
+
+.settings-item{
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:10px;
+
+    cursor:pointer;
+}
+
+.settings-item:hover{
+
+    background:#3a3a3a;
+}
+
+.settings-content{
+
+    flex:1;
+
+    padding:25px;
+}
+
+.setting-card{
+
+    background:#2f2f2f;
+
+    padding:20px;
+
+    border-radius:16px;
+
+    margin-bottom:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Desktop -->
+
+<div class="desktop">
+
+    <!-- Explorer -->
+
+    <div class="desktop-icon"
+    onclick="openExplorer()">
+
+        <img src="explorer.png">
+
+        <div>Explorer</div>
+
+    </div>
+
+    <!-- Browser -->
+
+    <div class="desktop-icon"
+    onclick="openBrowser()">
+
+        <img src="edge.png">
+
+        <div>Browser</div>
+
+    </div>
+
+    <!-- Settings -->
+
+    <div class="desktop-icon"
+    onclick="openSettings()">
+
+        <img src="settings.png">
+
+        <div>Settings</div>
+
+    </div>
+
+</div>
+
+<!-- Explorer Window -->
+
+<div class="window"
+id="explorerWindow">
+
+    <div class="window-header">
+
+        <span>File Explorer</span>
+
+        <button onclick="closeExplorer()">
+            X
+        </button>
+
+    </div>
+
+    <div class="window-content">
+
+        <div class="explorer-layout">
+
+            <div class="sidebar">
+
+                <div class="sidebar-item">
+                    📁 Desktop
+                </div>
+
+                <div class="sidebar-item">
+                    📁 Documents
+                </div>
+
+                <div class="sidebar-item">
+                    📁 Downloads
+                </div>
+
+                <div class="sidebar-item">
+                    📁 Pictures
+                </div>
+
+            </div>
+
+            <div class="files">
+
+                <div class="file">
+
+                    <div class="file-icon">📁</div>
+
+                    Documents
+
+                </div>
+
+                <div class="file">
+
+                    <div class="file-icon">📁</div>
+
+                    Pictures
+
+                </div>
+
+                <div class="file">
+
+                    <div class="file-icon">📄</div>
+
+                    Notes.txt
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Browser Window -->
+
+<div class="window"
+id="browserWindow">
+
+    <div class="window-header">
+
+        <span>Browser</span>
+
+        <button onclick="closeBrowser()">
+            X
+        </button>
+
+    </div>
+
+    <div class="window-content">
+
+        <div class="browser-bar">
+
+            <button onclick="goBack()">
+                ←
+            </button>
+
+            <button onclick="goForward()">
+                →
+            </button>
+
+            <input type="text"
+            id="urlBox"
+            placeholder="Enter URL">
+
+            <button onclick="loadPage()">
+                Go
+            </button>
+
+        </div>
+
+        <div class="browser-page">
+
+            <iframe
+            id="viewer"
+            src="https://example.com">
+            </iframe>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Settings Window -->
+
+<div class="window"
+id="settingsWindow">
+
+    <div class="window-header">
+
+        <span>Settings</span>
+
+        <button onclick="closeSettings()">
+            X
+        </button>
+
+    </div>
+
+    <div class="window-content">
+
+        <div class="settings-layout">
+
+            <div class="settings-sidebar">
+
+                <div class="settings-item">
+                    System
+                </div>
+
+                <div class="settings-item">
+                    Personalization
+                </div>
+
+                <div class="settings-item">
+                    Network
+                </div>
+
+                <div class="settings-item">
+                    Apps
+                </div>
+
+            </div>
+
+            <div class="settings-content">
+
+                <h1>Settings</h1>
+
+                <div class="setting-card">
+
+                    <h3>Dark Mode</h3>
+
+                    <button>
+                        Enable
+                    </button>
+
+                </div>
+
+                <div class="setting-card">
+
+                    <h3>Wallpaper</h3>
+
+                    <button>
+                        Change Wallpaper
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Taskbar -->
+
+<div class="taskbar">
+
+    <button class="start-btn"
+    onclick="toggleStartMenu()">
+
+        ⊞
+
+    </button>
+
+</div>
+
+<!-- Start Menu -->
+
+<div class="start-menu"
+id="startMenu">
+
+    <h2>Pinned</h2>
+
+    <div class="app-grid">
+
+        <div class="app-item"
+        onclick="openExplorer()">
+
+            <img src="explorer.png">
+
+            <span>Explorer</span>
+
+        </div>
+
+        <div class="app-item"
+        onclick="openBrowser()">
+
+            <img src="edge.png">
+
+            <span>Browser</span>
+
+        </div>
+
+        <div class="app-item"
+        onclick="openSettings()">
+
+            <img src="settings.png">
+
+            <span>Settings</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Explorer */
+
+function openExplorer(){
+
+    document.getElementById(
+    "explorerWindow"
+    ).style.display = "block";
+}
+
+function closeExplorer(){
+
+    document.getElementById(
+    "explorerWindow"
+    ).style.display = "none";
+}
+
+/* Browser */
+
+function openBrowser(){
+
+    document.getElementById(
+    "browserWindow"
+    ).style.display = "block";
+}
+
+function closeBrowser(){
+
+    document.getElementById(
+    "browserWindow"
+    ).style.display = "none";
+}
+
+/* Settings */
+
+function openSettings(){
+
+    document.getElementById(
+    "settingsWindow"
+    ).style.display = "block";
+}
+
+function closeSettings(){
+
+    document.getElementById(
+    "settingsWindow"
+    ).style.display = "none";
+}
+
+/* Start Menu */
+
+function toggleStartMenu(){
+
+    let menu =
+    document.getElementById(
+    "startMenu"
+    );
+
+    menu.classList.toggle("active");
+}
+
+/* Browser */
+
+const viewer =
+document.getElementById("viewer");
+
+function loadPage(){
+
+    let url =
+    document.getElementById("urlBox").value;
+
+    if(!url.startsWith("http")){
+
+        url = "https://" + url;
+    }
+
+    viewer.src = url;
+}
+
+function goBack(){
+
+    viewer.contentWindow.history.back();
+}
+
+function goForward(){
+
+    viewer.contentWindow.history.forward();
+}
+
+</script>
+
+</body>
+</html>
